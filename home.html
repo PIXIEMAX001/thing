@@ -1,10 +1,780 @@
 <!DOCTYPE html>
-<html>
+If you can read this, you have voided your warranty.
+
+
 <head>
-    <meta http-equiv="refresh" content="0; url=UnderConstruction.html">
-    <title>Redirecting...</title>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" href="./favicons/favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="./favicons/favicon.svg" />
+<link rel="shortcut icon" href="./favicons/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="./favicons/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-title" content="PMX" />
+<link rel="manifest" href="./favicons/site.webmanifest" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>
+Darsh R: Former Hungry Caterpillar
+</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;cursor:none}
+::selection{background:rgba(220,220,220,.35);color:#ffff}
+
+body{
+background: #0a0a0a;
+color: #ddd;
+font-family: "Menlo", "Consolas";
+overflow: hidden}
+
+canvas{ position:fixed;inset:0;z-index:1}
+.content{position:relative;z-index:10;pointer-events:none}
+.content>*{pointer-events:auto}
+
+
+
+#cursornew{position:fixed;pointer-events:none;z-index:9999;}
+#cursornewdot{
+position:absolute;width:8px;height:8px;background:#fff;border-radius:50%;
+transform:translate(-50%,-50%)}
+
+#cursornewcircle{
+position:absolute;width:80px;height:80px;
+border:1px solid rgba(255,255,255,0.3);
+border-radius:50%;
+transform:translate(-50%,-50%);
+}
+
+#cursornewcircle.clicked{border-color:rgba(255,255,255,.7)}
+
+
+
+
+.introstyle1{
+min-height:50vh;
+display:flex;
+flex-direction:column;
+justify-content:flex-end;
+padding-bottom:60vh;
+padding-left:10vw}
+
+
+
+
+.logo1{
+max-width:60%;
+opacity:0;
+transform:translateY(300px);
+transition:opacity 1s ease,transform 1s ease
+}
+
+.logo1.visible{
+  opacity:1;}
+
+
+
+.quote{
+margin-top:40px;
+font-family:"Times New Roman",Times,serif;
+font-size:2rem;
+font-style:italic;
+opacity:0;
+transform:translateY(80px);
+transition:opacity 0.5s ease,transform 0.5s ease;
+max-width:800px
+}
+.quote.visible{
+  opacity:1;
+  transform:translateY(200px);
+}
+
+
+
+.changequotecontrols{
+width:44px;height:44px;
+background:linear-gradient(
+1080deg,
+rgba(255,255,255,0.08),
+rgba(255,255,255,0.02)
+  );
+  box-shadow:
+inset 0 1px 0 rgba(255,255,255,0.12),
+0 5px 20px rgba(0,0,0,0.6);
+backdrop-filter:blur(2px);
+border:1px solid rgba(255,255,255,0.1);
+display:flex;
+align-items:center;
+justify-content:center;
+opacity:0;
+transition:opacity 2s ease;
+border-radius:120px;
+}
+
+.changequotecontrols.visible{opacity:1}
+.changequotecontrols span{
+width:22px;
+height:22px;
+border:1px solid #fff;
+border-radius:50%;
+}
+
+.emptyarea{
+  height: 90vh;
+  width: 100%;
+  pointer-events: none;
+  border: none;
+  display: block;
+  background: transparent;
+}
+
+
+.Titles.visible{opacity:1;transform:translateY(0)}
+
+.Titles {
+position: relative;
+margin-top: 500px;
+font-family: "Times New Roman", serif;
+font-size: 5rem;
+opacity: 0;
+transition: opacity .8s ease;
+z-index: 10;
+}
+
+.Titles {
+gap: 100px;
+align-items: flex-start;
+}
+
+.Titles p {
+position: relative;
+font-family: Menlo, monospace;
+font-size: 1.3rem;
+opacity: .75;
+max-width: 520px;
+margin-top: 20px;
+z-index: 11;}
+
+.Titles p {
+  max-width: 520px;
+  flex-shrink: 0;
+}
+
+
+.changequotecontrols span {
+transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.changequotecontrols.active span {
+background: #fff;
+box-shadow: 0 0 15px #fff;
+transition: 0.01s;}
+
+.introstyle1 {
+position: relative;
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+justify-content: center;
+padding-left: 10vw;
+overflow: visible;
+}
+
+#introvideoactual {
+  width: 100%;
+  height: auto;
+  background: none;
+  pointer-events: none;
+  z-index: -1;
+  object-fit: contain;
+  background: transparent;
+  filter: blur(50px) contrast(0.4) brightness(1.4);
+  transition: filter 2.5s ease-in-out;
+}
+
+#introvideoactual.denoised {
+  filter: blur(0px) contrast(1.3) brightness(1.0);
+}
+
+.introvideoquip {
+  font-family: "Times New Roman", "Serif";
+  display: block;
+  font-size: 1.3rem;
+  line-height: 1.4;
+  font-style:italic;
+  opacity: 1;
+  color: #fff;
+  margin-top: 30px;
+  text-align: center;
+}
+
+#introvideoframe {
+  position: fixed;
+  top: 50%;
+  left: 75%;
+  transform: translate(-50%, -50%);
+  width: 900px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+
+
+.links a {
+  width: 100vw;
+  display: block;
+  margin-left: calc(-10vw); 
+  padding-left: 10vw;
+  color: inherit;
+  font-size: 2.0rem;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;}
+
+
+
+
+.musicheading {
+  width: 80vw;
+  max-width: 1400px;
+  height: auto;
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 1.5s ease, transform 1.5s ease;
+}
+.musicheading.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+.musicsection {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.musicheading {
+  display: block;
+}
+
+#scrollhint {
+  position: absolute;
+  top: 5vh;
+  left: 10vw;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 1.5rem;
+  font-style: italic;
+  color: #fff;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+  pointer-events: none;
+  z-index: 10;
+}
+#scrollhint.show {
+  opacity: 0.7;}
+
+.controlsframe1 {
+  display: flex;
+  gap: 15px;
+  margin-top: 220px;
+}
+
+#playpause {
+  width: 44px; height: 44px;
+  background: linear-gradient(1080deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 5px 20px rgba(0,0,0,0.6);
+  backdrop-filter: blur(2px);
+  border: 1px solid rgba(255,255,255,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 2s ease;
+  border-radius: 120px;
+}
+
+#playpause.visible { opacity: 1; }
+
+#playpause span {
+  width: 0; 
+  height: 0; 
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent;
+  border-right: 14px solid #fff;
+  margin-right: 2px;
+  transition: opacity 0.1s ease;
+}
+
+#playpause.playing span {
+  opacity: 0.8;}
+
+.musicsection2 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+.Titles2.visible{opacity:1;transform:translateY(0)}
+
+.Titles2 {
+position: relative;
+font-family: Menlo, monospace;
+font-size: 2rem;
+opacity: .75;
+max-width: 520px;
+margin-top: 20px;
+z-index: 11;
+text-align: center;
+display: block;
+}
+
+
+}
+
+.Titles2 {
+  max-width: 520px;
+  flex-shrink: 0;
+}
+
+.visualsection {
+position: relative;
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+justify-content: center;
+overflow: visible;
+}
+
+
+.visualsheading {
+  width: 100vw;
+  height: auto;
+  opacity: 0.8;
+  transform: scale(0.9);
+  filter: saturate(0.1);
+  transition: opacity 1.7s ease-in-out, transform 1.2s ease-in-out, filter 3.0s ease-in-out;
+}
+
+.visualsheading.visible {
+  opacity: 1;
+  transform: scale(1);
+  filter: saturate(1.1);
+}
+
+
+.visualsheading {
+  display: block;
+}
+
+</style>
 </head>
+
+
+
 <body>
-    <p>Redirect<a href="UnderConstruction.html">link</a>.</p>
+
+<audio id="bg-ambient" loop>
+  <source src="bgdrone.mp3" type="audio/mpeg">
+</audio>	
+
+<div id="cursornew">
+  <div id="cursornewdot"></div>
+  <div id="cursornewcircle"></div>
+  <div id="cursornewtext"></div>
+</div>
+
+<canvas id="canvas"></canvas>
+
+<div class="content" id="content">
+
+<div id="scrollhint">Scroll down ↓</div>
+
+<section class="introstyle1">
+
+<img src="PMXLOGO.png" class="logo1" id="logo">
+
+<div class="quote" id="quote">
+<span id="quote-text"></span>
+</div>
+
+<div class="controlsframe1">
+  <div class="changequotecontrols" id="quotebutton"><span></span></div>
+  <div id="playpause"><span></span></div>
+</div>
+
+<div id="introvideoframe">
+<video id="introvideoactual" autoplay loop muted playsinline>
+<source src="faceloop.webm" type="video/webm">
+</video>
+<p class="introvideoquip">
+From my hypopigmentation homunculi days
+</p>
+</div>
+
+<div class="Titles" id="Titles">
+
+
+
+ABOUT
+<p>
+
+<br> I work for an AI tech startup doing B2B SaaS for mega corps from MAANG to make everybody's life just a bit worse in any way possible, praise be to Palantir.<br><br> In 2026, We made drones seamlessly locate and identify homeless people to drop heavy bricks at them from a height of 45ft with 30% accuracy as a part of our new campaign, 'Bleightunt-Haresmeant'. We've killed 4 pedestrians but progress requires sacrifice and we've taken these mistakes as opportunities for growth.
+</p>
+
+<div class="emptyarea"></div>
+
+
+
+CONTACT
+
+<p class="links">
+    <a href="https://www.instagram.com/pixiemax001/" target="_blank">Instagram</a><br><br>
+    <a href="https://www.linkedin.com/in/darsh-r-32815b30b" target="_blank">LinkedIn - LinkedIn is what Nietzsche warned us about</a><br><br>
+    <a href="mailto:rajsheshadri71@outlook.com" target="_blank">Email - I also accept pigeon mail</a><br><br>
+    <a href="https://www.paypal.com/paypalme/SUCHI2025" target="_blank">Payments - PayPal Wallet</a><br><br>
+  </p>
+
+</div>
+
+</section>
+</div>
+
+<div class="content" id="content3">
+  <section class="musicsection">
+  <img src="MUSICHEADING.png" class="musicheading" id="MusicImage"><br>
+
+</section>
+
+<section class = "musicsection2">
+<div class="Titles2" id = "Titles2">
+<br><br><br>Select music on streaming<br><br>Other BS on Bandcamp
+<iframe scrolling="no" style="border: 1;width: 10%;height: 50px;" src="https://bandcamp.com/band_follow_button_deluxe/1568219484"></iframe><br>
+
+<iframe style="border: 0; width: 350px; height: 350px;" src="https://bandcamp.com/EmbeddedPlayer/track=2056254635/size=large/bgcol=333333/linkcol=ffffff/minimal=true/transparent=true/" seamless><a href="https://ethelmusic.bandcamp.com/track/andromeda">Andromeda by Ethel</a></iframe>
+
+<iframe style="border: 0; width: 350px; height: 350px;" src="https://bandcamp.com/EmbeddedPlayer/album=3682590988/size=large/bgcol=333333/linkcol=0f91ff/minimal=true/transparent=true/" seamless><a href="https://aphextwin.bandcamp.com/album/come-to-daddy">Come To Daddy by Aphex Twin</a></iframe>
+
+<iframe style="border: 0; width: 350px; height: 350px;" src="https://bandcamp.com/EmbeddedPlayer/album=3478550572/size=large/bgcol=ffffff/linkcol=0687f5/minimal=true/transparent=true/" seamless><a href="https://deadmau5.bandcamp.com/album/i-remember">I Remember by deadmau5, Kaskade</a></iframe>
+
+<br>
+
+Here's like 3 random albums from bandcamp cuz I don't have 3 albums myself.<br><br> I'm not done with this website at all, there's like so much more coming but later, cuz I got school.
+
+</div>
+</section>
+
+<section class = "visualsection">
+<img src="VISUALSHEADING.png" class="visualsheading" id="VisualsImage"><br>
+</section>
+
+</div>
+<script>
+
+addEventListener("load",()=>document.body.classList.add("loaded"))
+const canvas=document.getElementById("canvas")
+const ctx=canvas.getContext("2d")
+let w=canvas.width=innerWidth
+let h=canvas.height=innerHeight
+let mouse={x:w/2,y:h/2}
+let target={x:w/2,y:h/2}
+
+const cursornew=document.getElementById("cursornew")
+const dot=document.getElementById("cursornewdot")
+const circle=document.getElementById("cursornewcircle")
+
+addEventListener("mousemove",e=>{
+target.x=e.clientX
+target.y=e.clientY
+dot.style.left=circle.style.left=e.clientX+"px"
+dot.style.top=circle.style.top=e.clientY+"px"
+circle.style.width="80px"
+circle.style.height="80px"
+circle.style.opacity="1"
+resetIdle()
+})
+
+
+addEventListener("mousedown",()=>circle.classList.add("clicked"))
+addEventListener("mouseup",()=>circle.classList.remove("clicked"))
+addEventListener("resize",()=>{
+w=canvas.width=innerWidth
+h=canvas.height=innerHeight
+})
+
+
+
+const dots=[]
+let dotsAlpha=0
+let dotsActive=false
+let dotsUnlocked=false
+const cursornew_RADIUS=140
+const cursornew_FORCE=.9
+class Dot{
+constructor(){
+this.x=Math.random()*w
+this.y=Math.random()*h
+this.vx=(Math.random()-.5)*.9
+this.vy=(Math.random()-.5)*.9
+}
+update(){
+const dx=this.x-mouse.x
+const dy=this.y-mouse.y
+const d=Math.hypot(dx,dy)
+if(d<cursornew_RADIUS){
+const f=(1-d/cursornew_RADIUS)*cursornew_FORCE
+this.vx+=(dx/d)*f
+this.vy+=(dy/d)*f
+}
+if(scrollY > 1500 && scrollY < 2000){ 
+this.vx -= 0.4;  
+  }
+
+
+
+this.x+=this.vx
+this.y+=this.vy
+if(this.x<0||this.x>w)this.vx*=-0.9
+if(this.y<0||this.y>h)this.vy*=-0.9
+}
+draw(){
+ctx.fillStyle=`rgba(200,200,200,${.35*dotsAlpha})`
+ctx.beginPath()
+ctx.arc(this.x,this.y,2.25,0,Math.PI*2)
+ctx.fill()
+}
+}
+for(let i=0;i<1000;i++)dots.push(new Dot())
+let scrollY=0
+let scrollTarget=0
+let unlocked=false
+const maxScroll=20000
+addEventListener("wheel",e=>{
+scrollTarget+=e.deltaY*.55
+scrollTarget=Math.max(0,Math.min(scrollTarget,maxScroll))
+if(scrollTarget>250&&!dotsUnlocked){
+dotsActive=true
+dotsUnlocked=true
+}
+
+if(scrollTarget>1)unlocked=true
+})
+const ticks=[...document.querySelectorAll(".nav-tick")]
+const navbar=document.getElementById("navbar")
+function animate(){
+ctx.fillStyle="#0a0a0a"
+ctx.fillRect(0,0,w,h)
+mouse.x+=(target.x-mouse.x)*.08
+mouse.y+=(target.y-mouse.y)*.08
+if(unlocked)scrollY+=(scrollTarget-scrollY)*.06
+document.getElementById("content").style.transform=`translateY(${-scrollY}px)`
+document.getElementById("content3").style.transform = `translateY(${-scrollY}px)`
+if(dotsActive&&dotsAlpha<1)dotsAlpha+=.02
+dots.forEach(d=>{d.update();d.draw()})
+const progress=scrollY/maxScroll
+requestAnimationFrame(animate)
+}
+animate()
+
+
+const quotes=[
+'STOP SCROLLING!!',
+'I use Arch BTW',
+'She call my phone with emergency  <br> AYY<br> She call my phone with that urgency',
+'I EAT SODA, I DRINK PIZZA',
+'Steven here',
+'ABILITY, AGILITY, MOBILITY, CAPACITY',
+'Can\'t talk, only WhatsApp 💚💚',
+'I\'M LIKE HEY WHAT\'S UP HELLO',
+'Road work ahead? Uh yeah, I sure hope it does!',
+'Drive into a lamppost or something solid to draw attention and to damage the car',
+'used to shop at aldis',
+'Alright who pushed the fast forward on my weekend??👨‍🦲',
+'AYY I\'M WALKING ERE',
+'What is this, a crossover episode?',
+'Hi Bob!',
+'I AM BECOME MEME!😆 <br> yeah... <br> pretty much whats happening here',
+'Brabo Bince',
+'WHAT A MANIPULATIVE CONNIVING DICTATOR!! 🤬🤬',
+'NOOOOO',
+'you just gotta get the gadgets (gadgets gadgets)💡📟🖥️',
+'Must be the water',
+'Bubbly bubbly bubbly bubbly 🪑✂️🥁✂️',
+'THUNDERING TYPHOONS!!',
+'Recognizes Samuel L. Jackson',
+'Vorp?',
+'Uh-huh honey',
+'Like what\'s up danger💥💥',
+'HOLD THIS THREAD AS I WALK AWAAAAAAY',
+'So uh <br>what brand is your microwave?',
+'Don\'t tell Scotty!',
+'Heath bar? HEATH?',
+'Bua bua bua bua bua bua... (Bua bua bua)',
+'I have a hole in my shoes.',
+'Yo, that one there was a pair of shoes personally I wouldn\'t have it',
+'Bonsoir, Elliot!',
+'Call it Divine Intellect the way my TempleIS programmed',
+'Damn is 😂🎉',
+'Why I oughta 😠',
+'Hi lol',
+'Duwhat?',
+'Fiskers don\'t make noise when they start up, just so you know.',
+'Bazinga!',
+'Ali Ali Ali Ali ALI',
+'Woof',
+'LIGHTNING BOLTS SHOOT FROM MY FINGERTIPS!!!!',
+'Click here to download',
+'Trickle Down respect button💀 -> ',
+'NO! NO MOVIES! 😡',
+'Straight Bjorkin\' it',
+'WOW, mango juice cures cancer.',
+'Not for sale',
+'As seen on TV',
+'Limited edition',
+'THE CAKE IS A LIE!',
+'Also try Terraria',
+'100% Organic',
+'let me be clear',
+'New person, same old mistakes, It\'s like I just Let it Happen. Well, the Less I Know the Better. 🤧',
+'CANICUUUULE MMMM CANICUULE!!',
+'Batteries Included.',
+'That dog was like, NOnononono',
+'BA-BA-BALLIN\'',
+'Rendered with Cycles',
+'>:(',
+'Same beast AND a different animal',
+'Current ship status: CATASTROPHIC',
+'YA DONE MESSED UP, A-A-RON!',
+'Since 2010'
+]
+
+
+
+const quoteText=document.getElementById("quote-text")
+const quotebutton=document.getElementById("quotebutton")
+const logo=document.getElementById("logo")
+const quote=document.getElementById("quote")
+const about=document.getElementById("Titles")
+
+let availableQuotes = [...quotes];
+
+function newQuote(){
+if (availableQuotes.length === 0) {
+    availableQuotes = [...quotes];
+  }
+const index = Math.floor(Math.random() * availableQuotes.length);
+const selectedQuote = availableQuotes.splice(index, 1)[0];
+
+quoteText.innerHTML = selectedQuote;
+quotebutton.classList.add("active");
+setTimeout(()=>quotebutton.classList.remove("active"),300)
+}
+
+
+newQuote()
+
+let revealed=false
+let videoRevealed = false;
+
+function reveal(){
+if (!videoRevealed) {
+    const v = document.getElementById('introvideoactual');
+    if (scrollTarget > 900) {
+      v.classList.add("denoised");
+      videoRevealed = true;
+    }
+  }
+
+  if(unlocked && !revealed){
+logo.classList.add("visible")
+
+
+
+    setTimeout(() => {
+      quote.classList.add("visible");
+  
+  setTimeout(()=>Titles.classList.add("visible"),0)
+},2000)
+revealed = true
+  }
+  requestAnimationFrame(reveal)
+}
+
+requestAnimationFrame(reveal)
+
+
+setTimeout(()=>quotebutton.classList.add("visible"),2000)
+quotebutton.addEventListener("click",newQuote)
+
+const v = document.getElementById('introvideoactual');
+if (v && v.paused) {
+v.play().catch(() => {
+window.addEventListener('click', () => v.play(), { once: true });
+window.addEventListener('wheel', () => v.play(), { once: true });
+
+});
+}
+
+
+const musicImage = document.getElementById("MusicImage");
+
+const musicObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      musicImage.classList.add("visible");
+    }
+  });
+}, { threshold: 0.5 });
+
+musicObserver.observe(musicImage);
+
+
+
+const hint = document.getElementById("scrollhint");
+let hintTimer;
+
+function checkHint() {
+  clearTimeout(hintTimer);
+  hint.classList.remove("show");
+  
+  if (scrollTarget < 50) {
+    hintTimer = setTimeout(() => {
+      hint.classList.add("show");
+    }, 7000);
+  }
+}
+
+addEventListener("wheel", checkHint);
+checkHint();
+
+const audio = document.getElementById('bg-ambient');
+
+const muteBtn = document.getElementById('playpause');
+
+muteBtn.addEventListener('click', () => {
+  if (audio.paused) {
+    audio.play();
+    muteBtn.classList.add('playing');
+  } else {
+    audio.pause();
+    muteBtn.classList.remove('playing');
+  }
+});
+
+setTimeout(() => muteBtn.classList.add("visible"), 2000);
+
+const VisualsImage = document.getElementById("VisualsImage");
+
+const VisualsObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      VisualsImage.classList.add("visible");
+    }
+  });
+}, { threshold: 0.5 });
+
+VisualsObserver.observe(VisualsImage);
+
+
+</script>
 </body>
 </html>
