@@ -1,10 +1,82 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <meta http-equiv="refresh" content="0; url=UnderConstruction.html">
-    <title>Redirecting...</title>
+<meta charset="UTF-8">
+<title>OOHWEEOOH I LOOK JUST LIKE BUDDY HOLLY!!</title>
+
+
+
+<style>
+@font-face {
+font-family: "Segoe";
+src: url("segoeuisl.woff2") format("woff2");
+font-weight: normal;
+font-style: normal;
+}
+
+body {
+background: #0078d7;
+color: #fff;
+font-family: "Segoe", sans-serif;
+padding: 50px;
+margin: 0;
+}
+
+.thing { font-size: 100px; }
+.para { font-size: 24px; max-width: 800px; margin: 20px 0; }
+.errordetails {color: #FFF; margin-top: 10px; text-decoration: underline; 
+}
+
+.links {
+display: inline-block;
+color: #FFF; 
+text-decoration: underline; 
+margin-right: 20px; 
+cursor: pointer;
+}
+
+
+</style>
 </head>
 <body>
-    <p>Redirect<a href="UnderConstruction.html">link</a>.</p>
+
+<div class="thing">:(</div>
+
+<p class="para">
+Your browser ran into a problem. Try readjusting the window size if you're on a laptop. You could also load the super secret backup site (recommended if you're on mobile or smth). 
+</p>
+
+<p class="para">
+Issue: <span id="error-reason" class="errordetails"></span>
+</p>
+
+<a href="home.html" class="links">Reload</a>
+<a href="apartment.html" class="links">Switch to secondary</a>
+
+<script>
+
+
+var maininfo = navigator.userAgent.toLowerCase();
+var windowy = window.innerWidth;
+var output1 = document.getElementById("error-reason");
+
+var c1 = maininfo.includes("iphone") || maininfo.includes("android") || maininfo.includes("ipad");
+
+var c2 = maininfo.includes("safari") && !maininfo.includes("chrome");
+
+if (c1) {
+output1.innerHTML = "";
+} 
+else if (c2) {
+output1.innerHTML = "You're using Safari. Shame on you.";
+} 
+else if (windowy <= 1024) {
+output1.innerHTML = "Window size confusing";
+} 
+else {
+window.location.href = "home.html";
+}
+</script>
+
 </body>
 </html>
