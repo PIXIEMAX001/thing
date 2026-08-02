@@ -80,6 +80,25 @@ max-width:800px}
 opacity:1;
 transform:translateY(200px);}
 
+.control-item {
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 8px;
+opacity: 0;
+transition: opacity 2s ease;
+}
+
+.control-item.visible{opacity: 1;}
+
+.control-label{
+font-family: ConsolasLocal, monospace;
+font-size: 0.8rem;
+color: rgba(255, 255, 255, 0.6);
+letter-spacing: 0.05em;
+pointer-events: none;
+}
+
 .changequotecontrols{
 width:44px;height:44px;
 background:linear-gradient(
@@ -107,7 +126,7 @@ border:1px solid #fff;
 border-radius:50%;}
 
 .emptyarea{
-height: 90vh;
+height: 45vh;
 width: 100%;
 pointer-events: none;
 border: none;
@@ -245,13 +264,17 @@ z-index: 10;}
 
 #scrollhint.show {opacity: 0.7;}
 
-.controlsframe1 {
+.controlsframe1{
 display: flex;
-gap: 15px;
-margin-top: 220px;}
+flex-direction: row;
+align-items: center;
+gap: 25px;
+margin-top: 220px;
+}
 
 #playpause {
-width: 44px; height: 44px;
+width: 44px; 
+height: 44px;
 background: linear-gradient(1080deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
 box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 5px 20px rgba(0,0,0,0.6);
 backdrop-filter: blur(2px);
@@ -261,20 +284,74 @@ align-items: center;
 justify-content: center;
 opacity: 0;
 transition: opacity 2s ease;
-border-radius: 120px;}
+border-radius: 120px;
+cursor: none;
+}
 
 #playpause.visible {opacity: 1;}
 
 #playpause span {
-width: 0; 
-height: 0; 
-border-top: 10px solid transparent;
-border-bottom: 10px solid transparent;
-border-right: 14px solid #fff;
-margin-right: 2px;
-transition: opacity 0.1s ease;}
+width: 10px;
+height: 16px;
+background: #fff;
+display: inline-block;
+clip-path: polygon(0% 35%, 100% 0%, 100% 100%, 0% 65%);
+transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
 
-#playpause.playing span {opacity: 1;}
+#playpause.playing span {
+box-shadow: 0 0 12px #fff;
+}
+
+#playpause.active span {
+background: #fff;
+box-shadow: 0 0 19px #fff;
+}
+
+#disintegratebtn {
+width: 44px; 
+height: 44px;
+background: linear-gradient(1080deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 5px 20px rgba(0,0,0,0.6);
+backdrop-filter: blur(2px);
+border: 1px solid rgba(255,255,255,0.1);
+display: flex;
+align-items: center;
+justify-content: center;
+opacity: 0;
+transition: opacity 2s ease;
+border-radius: 120px;
+}
+
+#disintegratebtn.visible {opacity: 1;}
+
+#disintegratebtn span {
+width: 18px;
+height: 18px;
+position: relative;
+display: inline-block;
+}
+
+#disintegratebtn span::before,
+#disintegratebtn span::after {
+content: '';
+position: absolute;
+top: 8px;
+left: 0;
+width: 18px;
+height: 2px;
+background: #fff;
+}
+
+#disintegratebtn span::before {
+transform: rotate(45deg);
+box-shadow: 0 0 4px rgba(255,255,255,0.8);
+}
+
+#disintegratebtn span::after {
+transform: rotate(-45deg);
+box-shadow: 0 0 4px rgba(255,255,255,0.8);
+}
 
 .musicsection2 {
 display: flex;
@@ -304,7 +381,7 @@ flex-shrink: 0;}
 .visualsection {
 position: relative;
 min-height: 100vh;
-margin-top: 50vh;
+margin-top: 10vh;
 display: flex;
 flex-direction: column;
 justify-content: center;
@@ -371,8 +448,20 @@ z-index: 10;}
 </div>
 
 <div class="controlsframe1">
+<div class="control-item" id="quotewrapper">
 <div class="changequotecontrols" id="quotebutton"><span></span></div>
+<span class="control-label">Quip</span>
+</div>
+
+<div class="control-item" id="playpausewrapper">
 <div id="playpause"><span></span></div>
+<span class="control-label">Sound</span>
+</div>
+
+<div class="control-item" id="disintegratewrapper">
+<div id="disintegratebtn"><span></span></div>
+<span class="control-label">Dots</span>
+</div>
 </div>
 
 <div id="introvideoframe">
@@ -395,6 +484,7 @@ ABOUT
 <br> I work for an AI tech startup doing B2B SaaS for mega corps from MAANG, our mission is to accelerate the fall of the human race however we can, praise be to Palantir.<br><br> Currently, we're working on drones that seamlessly locate homeless people to drop heavy bricks at with accuracy and precision as a part of our new campaign, 'Bleightunt-Haresmeant' which is latin for something or the other.
 </p>
 
+<div class="emptyarea"></div>
 <div class="emptyarea"></div>
 
 
@@ -439,7 +529,7 @@ Streaming has my discography<br>but bandcamp has my heart.
 <div class="Titles2">
 <div class ="Titles3"> About </div>
 
-I mostly just mess around with random instruments and plugins until I get like an idea. I use the stock 707 Core Kit and LABS Vintage Drums often, Arturia, the likes. Each song typically takes about  3 days from start to finish (bathroom breaks included).
+I mostly just mess around with random instruments and plugins until I get like an idea. I use the stock 707 Core Kit and LABS Vintage Drums often, Arturia, the likes. Each song typically takes about 3 days from start to finish (bathroom breaks included).
 <br><br>
 I got a generic midi keyboard from Arturia and like a microphone from behringer and that's mostly all I use. I prefer Ableton but also work with other stuff.
 </div>
@@ -452,7 +542,7 @@ I got a generic midi keyboard from Arturia and like a microphone from behringer 
 <div style="display: flex; align-items: flex-start;">
 <div class ="Titles2" style="text-align: left; margin-left: -0vw; margin-right: auto; max-width: 600px; line-height: 1.6;"> <br><br> When I was a kid, I was held in captivity and forced to play the violin by two relentless adults. For many years this couple, obviously psycho fugitives, paid THOUSANDS to various professionals who procedurally taught me how to play the strings. Sometimes, I was forcibly taken to these undisclosed locations to play the violin for hours and hours, reading through pages on dedicated equipment made for this very purpose called a music stand, it's crazy to think how elaborate the whole operation really was. Judgement was often passed, and techniques were improvised by the professionals and the fugitives. They would cheer me on while recording me on mobile phone cameras and whatnot. I was made to read a demonic language of signals and symbols, dots and dashes, which I later realized was part of a giant cult-like community, there were slogans and mottos all over. "Every Good Boy Deserves Fudge" which was a . It's safe to say this was a very traumatic time of my life but I am lucky to be a survivor of the Suzuki methods. </div>
 
-<img src="violin.JPG" style="width: 35vw; height: auto; align-items: center; margin-left: 7vw; margin-right: auto; margin-top: 3vw; opacity: 1;">
+<img src="violin.JPG" style="width: 40vw; height: auto; align-items: center; margin-left: 7vw; margin-right: auto; margin-top: 3vw; opacity: 1;">
 </div>
 
 <div class ="Titles3"> Events, Purchases </div>
@@ -501,11 +591,13 @@ You can purchase albums, EP's and songs on bandcamp and Apple Music, I don't sel
 
 <div style="text-align: left; margin-right: auto; max-width: 600px; line-height: 1.6;">
 
-<div class="Titles3">Contributions</div>
+<div class="Titles3">Engineering</div>
 <br><br>
 
-<div class="Titles2" style="text-align: left; margin: 0;">I make stuff sometimes, like actual real world stuff. My GitHub page is where the files, code, etcetera go. </div>
+<div class="Titles2" style="text-align: left; margin: 0;">For project files, diy stuff and like generally for the love of anti-ensh*tiffication AND OPEN SOURCE and like everything else that makes engineering awesome. ALSO I might post about builds I really liked on the YouTube channel.</div>
 </div>
+
+
 
 </div>
 
@@ -607,10 +699,22 @@ let lastMouseMoveTime = 0;
 let currentPlaybackRate = 1;
 
 addEventListener("mousemove", () => {
-    lastMouseMoveTime = performance.now();
+lastMouseMoveTime = performance.now();
 });
 addEventListener("wheel", () => {
-    lastMouseMoveTime = performance.now();
+lastMouseMoveTime = performance.now();
+});
+
+const disintegrateBtn = document.getElementById('disintegratebtn');
+setTimeout(() => disintegrateBtn.classList.add("visible"), 2000);
+
+disintegrateBtn.addEventListener('click', () => {
+dots.forEach(d => {
+d.vx = (Math.random() - 0.5) * 25;
+d.vy = (Math.random() - 0.5) * 25;
+});
+dotsAlpha = 0;
+dotsActive = false;
 });
 
 function animate(){
@@ -630,6 +734,18 @@ const targetPlaybackRate = (timeSinceMove < 100) ? 12 : 1;
 currentPlaybackRate += (targetPlaybackRate - currentPlaybackRate) * 0.05;
 
 const v = document.getElementById('introvideoactual');
+
+const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+if (isSafari && v) {
+const source = v.querySelector('source');
+if (source) {
+source.src = 'faceloop.png';
+source.type = 'image/png';
+}
+v.load();
+}
+
+
 if (v) v.playbackRate = currentPlaybackRate;
 
 const progress=scrollY/maxScroll
@@ -825,6 +941,16 @@ VisualsImage.classList.add("visible");
 }, { threshold: 0.5 });
 
 VisualsObserver.observe(VisualsImage);
+
+
+const quotewrapper = document.getElementById('quotewrapper');
+const muteWrapper = document.getElementById('playpausewrapper');
+const disintegrateWrapper = document.getElementById('disintegratewrapper');
+
+setTimeout(() => quotewrapper.classList.add("visible"), 2000);
+setTimeout(() => muteWrapper.classList.add("visible"), 2000);
+setTimeout(() => disintegrateWrapper.classList.add("visible"), 2000);
+
 
 
 </script>
