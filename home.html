@@ -29,7 +29,8 @@ body{
 background: #0a0a0a;
 color: #ddd;
 font-family: "ConsolasLocal";
-overflow: hidden}
+overflow: hidden;
+zoom: 100 !force;}
 
 canvas{ position:fixed;inset:0;z-index:1}
 .content{position:relative;z-index:10;pointer-events:none}
@@ -402,7 +403,7 @@ transition: opacity 1.7s ease-in-out, transform 2.5s ease-in-out, filter 2.0s ea
 
 .visualsheading.visible {
 opacity: 1;
-transform: scale(1) rotate(0deg);
+transform: scale(1.1) rotate(0deg);
 filter: saturate(1.1) blur(0px);}
 
 
@@ -601,9 +602,17 @@ You can purchase albums, EP's and songs on bandcamp and Apple Music, I don't sel
 
 </div>
 
+
+</section>
+
+<section>
+<div class="Titles2">
+Most of the time 
+</div>
 </section>
 
 </div>
+
 
 <script>
 
@@ -950,7 +959,6 @@ const disintegrateWrapper = document.getElementById('disintegratewrapper');
 setTimeout(() => quotewrapper.classList.add("visible"), 2000);
 setTimeout(() => muteWrapper.classList.add("visible"), 2000);
 setTimeout(() => disintegrateWrapper.classList.add("visible"), 2000);
-
 
 
 </script>
