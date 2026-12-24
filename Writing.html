@@ -1,0 +1,104 @@
+<!doctype html>
+<html>
+<head>
+<title> Shelf </title>
+<style>
+@font-face {
+font-family: "Segoe";
+src: url("segoeuisl.woff2") format("woff2");
+font-weight: 300;
+font-style: normal;
+}
+
+body {
+background: #000;
+color: #fff;
+font-family: "Segoe", -apple-system, BlinkMacSystemFont, sans-serif;
+text-align: center;
+font-weight: 300;
+margin: 0;
+padding: 40px 20px 80px;
+}
+
+h1, h2 {
+font-weight: 300;
+margin: 0;
+}
+
+h1 {
+font-size: 48px;
+letter-spacing: -0.02em;
+}
+
+h2 {
+font-size: 20px;
+color: #a8a8a8;
+margin-top: 8px;
+margin-bottom: 28px;
+}
+
+.thing { font-size: 100px; }
+
+.para {
+font-family: serif;
+font-size: 22px;
+line-height: 1.65;
+text-align: center;
+white-space: pre-line;
+width: 100%;
+max-width: 720px;
+margin: 32px auto 0;
+color: #e6e6e6;
+}
+
+.errordetails {
+color: #FFF;
+margin-top: 10px;
+text-decoration: underline;
+}
+
+.links {
+display: inline-block;
+color: #FFF;
+text-decoration: underline;
+margin-right: 20px;
+margin-top: 24px;
+font-size: 24px;
+}
+
+img {
+display: block;
+margin: auto;
+max-width: 60%;
+--f: linear-gradient(#000,#0000);
+-webkit-mask:
+linear-gradient(90deg,#0000,#000 15% 85%,#0000),
+linear-gradient(#0000,#000 15% 85%,#0000);
+-webkit-mask-composite: source-in;
+mask:
+linear-gradient(90deg,#0000,#000 15% 85%,#0000) intersect,
+linear-gradient(#0000,#000 15% 85%,#0000) intersect;
+}
+</style>
+</head>
+<body>
+<h1>Thing I wrote</h1>
+<h2>Manifesto and Philosophical Thingies</h2>
+<img src="homescreen.jpg">
+<a id="downloadLink" class="links" href="ThingIwrote.txt" download="ThingIwrote.txt">download txt</a>
+<p id="ThingIwrote" class="para">Loading...</p>
+<script>
+fetch("ThingIwrote.txt")
+.then(function(res) {
+if (!res.ok) throw new Error("Failed to load ThingIwrote.txt");
+return res.text();
+})
+.then(function(txt) {
+document.getElementById("ThingIwrote").textContent = txt;
+})
+.catch(function(err) {
+document.getElementById("ThingIwrote").textContent = err.message;
+});
+</script>
+</body>
+</html>

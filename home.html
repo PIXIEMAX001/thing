@@ -1,5 +1,9 @@
+OKAY SO I'm thinking, the website starts up like this, then goes down to the main logo, remove those buttons, music isn't needed I guess. Then it's a WHAT'S UP sorta page where it shows you what I've been up to pulling from a tracker page. Then it's just this page, going on. About is the joke about until you click on a button "I'm serious" or smth like that where it gives you a tired version of the same. Then contacts, which could have a Bill Wurtz like form. Then a separator -> important links and stuff that are like serious. Then the writing and philosophy bit, then the 'my degrees and accollades wall' bit, THEN we go to OUTPUTS and this is music, engineering, YouTube, errthing else that's not really serious but me mucking about. Clicking on the site gives us an atmospheric drone.
+
+
 <!DOCTYPE html>
 If you can read this, you have voided your warranty.
+
 
 <head>
 <meta charset="UTF-8">
@@ -220,15 +224,13 @@ align-items: center;
 pointer-events: none;}
 
 .links a {
-width: 100vw;
 display: block;
-margin-left: calc(-10vw); 
-padding-left: 10vw;
 color: inherit;
 font-size: 1.4rem;
 text-decoration: underline;
 text-decoration-thickness: 1px;
-text-underline-offset: 4px;}
+text-underline-offset: 4px;
+}
 
 .musicheading {
 width: 100vw;
@@ -309,51 +311,6 @@ background: #fff;
 box-shadow: 0 0 19px #fff;
 }
 
-#disintegratebtn {
-width: 44px; 
-height: 44px;
-background: linear-gradient(1080deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
-box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 5px 20px rgba(0,0,0,0.6);
-backdrop-filter: blur(2px);
-border: 1px solid rgba(255,255,255,0.1);
-display: flex;
-align-items: center;
-justify-content: center;
-opacity: 0;
-transition: opacity 2s ease;
-border-radius: 120px;
-}
-
-#disintegratebtn.visible {opacity: 1;}
-
-#disintegratebtn span {
-width: 18px;
-height: 18px;
-position: relative;
-display: inline-block;
-}
-
-#disintegratebtn span::before,
-#disintegratebtn span::after {
-content: '';
-position: absolute;
-top: 8px;
-left: 0;
-width: 18px;
-height: 2px;
-background: #fff;
-}
-
-#disintegratebtn span::before {
-transform: rotate(45deg);
-box-shadow: 0 0 4px rgba(255,255,255,0.8);
-}
-
-#disintegratebtn span::after {
-transform: rotate(-45deg);
-box-shadow: 0 0 4px rgba(255,255,255,0.8);
-}
-
 .musicsection2 {
 display: flex;
 flex-direction: column;
@@ -422,11 +379,7 @@ z-index: 10;}
 
 
 
-<body>
-
-<audio id="bg-ambient" loop>
-<source src="bgdrone.mp3" type="audio/mpeg">
-</audio>	
+<body>	
 
 <div id="cursornew">
 <div id="cursornewdot"></div>
@@ -470,8 +423,7 @@ z-index: 10;}
 <source src="faceloop.webm" type="video/webm">
 </video>
 <p class="introvideoquip">
-WANTED DEAD OR ALIVE: <br>
-SUPERCONDUCTIVE GRAPHENIC HOMUNCULI ON THE LOOSE
+old photo dw about it
 </p>
 </div>
 
@@ -482,7 +434,7 @@ SUPERCONDUCTIVE GRAPHENIC HOMUNCULI ON THE LOOSE
 ABOUT
 <p>
 
-<br> I work for an AI tech startup doing B2B SaaS for mega corps from MAANG, our mission is to accelerate the fall of the human race however we can, praise be to Palantir.<br><br> Currently, we're working on drones that seamlessly locate homeless people to drop heavy bricks at with accuracy and precision as a part of our new campaign, 'Bleightunt-Haresmeant' which is latin for something or the other.
+<br> I work for an AI tech startup doing AI B2B SaaS for mega AI corpos from MAANG, our sole AI mission is to accelerate the fall of the human race and kill everyone, using AI; praise be to Palantir.<br><br> Currently, AI we're doing AI drones that seamlessly locate homeless people to drop heavy bricks at with accuracy and precision as a part of our new AI social media trends: 'Attentionsea King' and 'Bleightunt-Haresmeant' which is latin or AI or something.
 </p>
 
 <div class="emptyarea"></div>
@@ -497,10 +449,10 @@ CONTACT
 
 <a href="mailto:rajsheshadri71@outlook.com" target="_blank">Email</a><br>
 <a href="https://www.instagram.com/pixiemax001/" target="_blank">Instagram</a><br>
-<a href="https://www.paypal.com/paypalme/SUCHI2025" target="_blank">Paypal</a><br>
 <a href="https://www.linkedin.com/in/darsh-r-32815b30b" target="_blank">LinkedIn </a><br>
 <a href="https://github.com/PIXIEMAX001" target="_blank">Github</a><br>
 <a href="https://lichess.org/PIXIEMAX001" target="_blank">This is my chess account </a><br>
+<a href= "https://static.vecteezy.com/system/resources/thumbnails/018/920/496/small_2x/common-pigeon-yawning-closeup-shot-photo.jpeg" target="_blank">pigeon</a><br>
 </p>
 
 </div>
@@ -518,7 +470,7 @@ CONTACT
 
 <section class="musicsection2">
 
-<div class="Titles3"> Electronic ambient fartist</div>
+<div class="Titles3"> Electronic ambient fartistry</div>
 
 <div class = "Titles2" style="display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 20px; text-align: right; margin: 0 auto;">
 <div class = "Titles3"><br></div>
@@ -528,27 +480,23 @@ Streaming has my discography<br>but bandcamp has my heart.
 
 
 <div class="Titles2">
-<div class ="Titles3"> About </div>
 
-I mostly just mess around with random instruments and plugins until I get like an idea. I use the stock 707 Core Kit and LABS Vintage Drums often, Arturia, the likes. Each song typically takes about 3 days from start to finish (bathroom breaks included).
-<br><br>
-I got a generic midi keyboard from Arturia and like a microphone from behringer and that's mostly all I use. I prefer Ableton but also work with other stuff.
 </div>
 <img src="production.jpg" class="musicheading visible">
 
-<div class="introvideoquip">Random thing project</div>
+<div class="introvideoquip">Ableton</div>
 
 
 <div class ="Titles3"> My horrifying background</div>
 <div style="display: flex; align-items: flex-start;">
-<div class ="Titles2" style="text-align: left; margin-left: -0vw; margin-right: auto; max-width: 600px; line-height: 1.6;"> <br><br> When I was a kid, I was held in captivity and forced to play the violin by two relentless adults. For many years this couple, obviously psycho fugitives, paid THOUSANDS to various professionals who procedurally taught me how to play the strings. Sometimes, I was forcibly taken to these undisclosed locations to play the violin for hours and hours, reading through pages on dedicated equipment made for this very purpose called a music stand, it's crazy to think how elaborate the whole operation really was. Judgement was often passed, and techniques were improvised by the professionals and the fugitives. They would cheer me on while recording me on mobile phone cameras and whatnot. I was made to read a demonic language of signals and symbols, dots and dashes, which I later realized was part of a giant cult-like community, there were slogans and mottos all over. "Every Good Boy Deserves Fudge". It's safe to say this was a very traumatic time of my life but I am lucky to be a survivor of the Suzuki methods. </div>
+<div class ="Titles2" style="text-align: left; margin-left: -0vw; margin-right: auto; max-width: 600px; line-height: 1.6;"> <br><br> For 16 years as a child, I was held in captivity and forcibly trained to play the violin by two relentless adults. For many years, these (obviously psycho crazy people), paid THOUSANDS to various trained personnel who procedurally made me use the instrument. I was made to read a language of signals and symbols, dots and dashes, which I later realized was of a giant cult-like community. Had mottos and stuff too, "Every Good Boy Deserves Fudge". I never even found it all that strange cuz that was the environment I was used to but eventually I started to see how violinists are weird, just no good. It's safe to say this was a very traumatic time of my life but I am lucky to be a survivor of the Suzuki methods.</div>
 
-<img src="violin.JPG" style="width: 40vw; height: auto; align-items: center; margin-left: 7vw; margin-right: auto; margin-top: 3vw; opacity: 1;">
+<img src="violin.png" style="width: 40vw; height: auto; align-items: center; margin-left: 7vw; margin-right: auto; margin-top: 0vw; opacity: 1;">
 </div>
 
-<div class ="Titles3"> Events, Purchases </div>
-<div class="Titles2"> If I have something upcoming, I'll post on instagram or something idk <br><br>
-You can purchase albums, EP's and songs on bandcamp and Apple Music, I don't sell CDs or Vinyls but I'm on streaming too<br> 
+<div class ="Titles3"> Events, Other </div>
+<div class="Titles2"> If I have something upcoming, I'll post on instagram or something idk I don't post on instagram. <br><br>
+You can get albums, EP's and songs on bandcamp and Apple Music, I don't sell CDs or Vinyl but I'm on streaming too<br> 
 </div>
 
 
@@ -561,21 +509,22 @@ You can purchase albums, EP's and songs on bandcamp and Apple Music, I don't sel
 <img src="VISUALSBODY1.png" class="visualsheading visible" style=" opacity: 1; width: 75%; height: auto; align-items: center; margin-left: auto; margin-right: auto; margin-top: -5vw;">
 <div class ="Titles3" style="margin-top: -10vw;"> Wgat it is </div>
 
-<div class="Titles2">For working on these scenes, lighting, rendering, processing and like just about everything I prefer to work on my Apple Watch, it's a fine machine and I'd say it handles pretty well, obviously there is some lag around the corner and the battery life isn't the best but I'd say the performance is stellar. Sometimes I upload some of the stuff I do so that other people can see it, I'll put up whatever on these websites: </div>
 <div class="links">
 <br><br>
 <a href="https://sketchfab.com/DarshyBarshy" target="_blank" style="font-size: 3rem; margin-top: 3vw;"
->1. SKETCHFAB - 3D Scenes and Models<br></a>
+>1. SKETCHFAB - 3D<br></a>
 
 <a href="https://unsplash.com/@pmx" target="_blank" style="font-size: 3rem;"
 >2. UNSPLASH - Pictures<br></a>
 
 <a href="https://www.youtube.com/@duckmechanic8891" target="_blank" style="font-size: 3rem;"
->3. Youtube - MV's maybe and other stuff<br></a>
+>3. Youtube - MV's maybe and other stuff idk<br></a>
 
 </div>
 
-<div class="Titles2">I mostly work with blender, davinci, Inkscape, gimp, the likes. When I'm not using the Apple Watch, I do everything on my Air M2 which despite what people say is actually really, really good. It rivals my PC, which I don't really like to do quick activities on because it's slower to boot, slower to load and like even with performance it's just soggy ig. I love linux and custom hardware but the MacBook takes the cake here it's just so good, I'm not even fw you here. <br><br> I'm always trying to learn new styles and techniques ig to do whatever looks visually pleasing or just feels nice yknow, I love working with visual stuff man it's like the only thing that will keep me hooked for like days continuously. <br><br> There was this time when I was young, like 5 or 6, I had no friends in the compound we lived in yet and everyday I would just go cycling by myself. There were cats all over the compound and it was a pretty big compound, like maybe 400 families. To feed the cats, people would scatter lumps of cat food around the compound and I used to go by these lumps of cat food everyday and they looked really interesting to me because they were multi-coloured and idk I was a kid looking at colorful lumps of weird stuff, I picked up like 5 of the bits ate it. I do not remember what it tasted like but I did not like it.</div>
+<div class="Titles2">
+Everything I do, editing, colors, blender, is on my MacBook Air m2, 8 gb. Though, as I write this, I'm in the process of building another machine which will be designed to mercilessly murder me and replace everything I do with an AI agent running off some third world minority's water.
+</div>
 
 <img src="MacbookM2.png" class="musicheading visible" style="transform: scale(1.5); opacity: 1; width: 150%; height: auto; align-items: center; margin-left: auto; margin-right: auto; margin-top: 15vw;">
 
@@ -584,34 +533,49 @@ You can purchase albums, EP's and songs on bandcamp and Apple Music, I don't sel
 <div class="emptyarea"></div>
 
 
+
+
+
+
 <section class="musicsection">
 
 <div style="display: flex; align-items: flex-start; margin-left: 10vw; margin-right: auto;">
 
-<a href="https://github.com/PIXIEMAX001" target="_blank"><img src="GitHub.svg" class="musicheading visible" style="width: 20vw; height: auto; margin-right: 20vw; margin-left: 0; margin-top: 9vw;"></a>
+<a href="https://github.com/PIXIEMAX001" target="_blank"><img src="GitHub.png" class="musicheading visible" style="width: 30vw; height: auto; margin-right: 7vw; margin-left: 6vw; margin-top: 0vw;"></a>
 
 <div style="text-align: left; margin-right: auto; max-width: 600px; line-height: 1.6;">
 
 <div class="Titles3">Engineering</div>
 <br><br>
 
-<div class="Titles2" style="text-align: left; margin: 0;">For project files, diy stuff and like generally for the love of anti-ensh*tiffication AND OPEN SOURCE and like everything else that makes engineering awesome. ALSO I might post about builds I really liked on the YouTube channel.</div>
-</div>
-
-
+<div class="Titles2" style="text-align: left; margin: 0;">For projects, diy stuff and like idk man this is like the most tiring part of html and coding yknow. Like you can write up all these sections and dividers and plan the whole project out but like it's when you get to them that you realize you don't have a clue why these parts are even there yknow? Like what do I even write as a description for this. Engineering. I have 0 idea who would, or why they would even scroll to the bottom of this page and read through this text. If you're a real person reading this rn, tell me why. (ANBHA)</div>
 
 </div>
-
-
-</section>
-
-<section>
-<div class="Titles2">
-Most of the time 
 </div>
 </section>
 
+
+<section style="display: flex; flex-direction: column; width: 100%; align-items: center; text-align: center; margin-top: 10vh;">
+<div class = "Titles3">
+Writing
 </div>
+
+
+<div class = "Titles2">
+
+
+
+I mean I can get visual arts and the music part and yeah I guess contacts are important but these are some filler sections.
+
+
+
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; width: 100%; align-items: center; text-align: center; margin-top: 10vh;">
+<a href="Writing.html" target="_blank"><img src="MRedirect.png" class="musicheading visible" style="transform: scale(0.5); opacity: 1; width: 120%; height: auto; align-items: center; margin-left: auto; margin-right: auto; margin-top: -20vw;">
+</div>
+</section>
 
 
 <script>
@@ -764,66 +728,27 @@ animate()
 
 
 const quotes=[
-'STOP SCROLLING!!',
-'I use Arch BTW',
+'STOP SCROLLING!!!',
 '((they)) GLOW you SHINE',
-'She call my phone with emergency<br> AYY<br> She call my phone with that urgency<br> AYYY',
 'ABILITY, AGILITY, MOBILITY, CAPACITY',
 'Can\'t talk, only WhatsApp 💚💚',
-'I\'M LIKE HEY WHAT\'S UP HELLO',
-'Road work ahead? Uh yeah, I sure hope it does!',
-'Drive into a lamppost or something solid to draw attention and to damage the car',
-'Alright who pushed the fast forward on my weekend??👨‍🦲',
-'AYY I\'M WALKING ERE',
-'What is wrong with you, why are you blue??',
-'Hi Bob!',
-'I AM BECOME MEME!😆 <br> yeah... <br> pretty much whats happening here',
-'WHAT A MANIPULATIVE CONNIVING DICTATOR!! 🤬🤬',
+'Drive into a lamppost or something solid to draw attention and to damage the car.',
+'Kid named paint',
 'you just gotta get the gadgets (gadgets gadgets)💡📟🖥️',
 'Bubbly bubbly bubbly bubbly 🪑✂️🥁✂️<br><br>...Anyone??',
-'THUNDERING TYPHOONS!!',
 'Recognizes Samuel L. Jackson',
 'Vorp?',
 'Uh-huh honey',
-'AND YOU\'RE MARY TYLER MOORE',
-'Don\'t tell Scotty!',
-'Bua bua bua bua bua bua... (Bua bua bua)',
-'Yo, that one there was a pair of shoes personally I wouldn\'t have it',
-'Call it Divine Intellect the way my TempleIS programmed',
-'Damn is 😂🎉',
-'Why I oughta 😠',
-'Hi lol',
-'Duwhat?',
-'Fiskers don\'t make noise when they start up, just so you know.',
-'Woof',
-'LIGHTNING BOLTS SHOOT FROM MY FINGERTIPS!',
-'Click here to download',
-'Trickle Down respect button💀 -> ',
-'NO! NO MOVIES! 😡',
-'I could give you BJORK but I don THINK you\'d understand it!!!',
-'As seen on TV',
-'Limited edition',
-'THE CAKE IS A LIE!',
+'Call it Divine Intellect, the way my Temple-IS programmed',
+'Get Wifi anywhere you go',
 'Also try Terraria',
-'100% Organic',
-'New person, same old mistakes, it\'s a Neverender I just Let it Happen. Well, the Less I Know the Better. 🤧',
-'Batteries Included.',
-'BA-BA-BALLIN\'',
-'Rendered with Cycles',
-'Same beast AND a different animal',
-'This is Lifepod 2, coordinates attached',
-'Current ship status: CATASTROPHIC',
-'Established. 2010',
-'GETGETGETGETgotgotgotgot <br> bloodrushtomyheadbithotlock',
-'I don\'t trust like that.',
-'Bepop pepop',
-'Congratulations!! You are the TRILLIONth visitor of this website!!',
-'I get that he\'s an \'ABUSE goblin\' but it\'s still highly, psychopathically unethical. If you disagree take it up with Dr.Philip Zimbardo.',
-'Didn\'t I treat you right nooowwwww?(Didn\'t I)',
+'bloodrushtomyheadbithotlock',
 'Tickle me pink!',
-'Jillian barberie, Jillian Barberie, JillianBarberie',
+'Support us and become a VIP member to remove all ads from www.OpenSubtitles.org',
+'Purchase your tracks today',
+'Ithe entha ippa cheyya?',
+'Hold this thread as I waaaalk aweeeeey!',
 ]
-
 
 
 const quoteText=document.getElementById("quote-text")
@@ -923,19 +848,74 @@ hint.classList.add("show");
 addEventListener("wheel", checkHint);
 checkHint();
 
-const audio = document.getElementById('bg-ambient');
+
+
+
+const ambienceAudio = new Audio('Ambience.mp3');
+ambienceAudio.loop = true;
+ambienceAudio.volume = 0;
+
+const bgdrone = new Audio('bgdrone.mp3');
+bgdrone.loop = true;
 
 const muteBtn = document.getElementById('playpause');
+let audioState = 1;
+let audioStarted = false;
+
+function fadeInAudio() {
+if (audioStarted) return;
+audioStarted = true;
+
+ambienceAudio.play().catch(e => {});
+audioState = 0;
+muteBtn.classList.add('playing-ambience');
+
+let currentVolume = 0;
+const fadeInterval = setInterval(() => {
+if (currentVolume < 1) {
+currentVolume += 0.05;
+ambienceAudio.volume = Math.min(currentVolume, 1);
+} else {
+clearInterval(fadeInterval);
+}
+}, 100);
+
+window.removeEventListener('wheel', fadeInAudio);
+window.removeEventListener('click', fadeInAudio);
+}
+
+window.addEventListener('wheel', fadeInAudio, { once: true });
+window.addEventListener('click', fadeInAudio, { once: true });
 
 muteBtn.addEventListener('click', () => {
-if (audio.paused) {
-audio.play();
-muteBtn.classList.add('playing');
-} else {
-audio.pause();
-muteBtn.classList.remove('playing');
+audioState = (audioState + 1) % 3;
+
+ambienceAudio.pause();
+bgdrone.pause();
+
+switch (audioState) {
+case 0:
+ambienceAudio.volume = 1;
+ambienceAudio.play();
+muteBtn.classList.remove('state-silent', 'playing-bg');
+muteBtn.classList.add('playing-ambience');
+break;
+
+case 1:
+muteBtn.classList.remove('playing-ambience', 'playing-bg');
+muteBtn.classList.add('state-silent');
+break;
+
+case 2:
+bgdrone.play();
+muteBtn.classList.remove('state-silent', 'playing-ambience');
+muteBtn.classList.add('playing-bg');
+break;
 }
 });
+
+
+
 
 setTimeout(() => muteBtn.classList.add("visible"), 2000);
 
@@ -954,12 +934,8 @@ VisualsObserver.observe(VisualsImage);
 
 const quotewrapper = document.getElementById('quotewrapper');
 const muteWrapper = document.getElementById('playpausewrapper');
-const disintegrateWrapper = document.getElementById('disintegratewrapper');
-
 setTimeout(() => quotewrapper.classList.add("visible"), 2000);
 setTimeout(() => muteWrapper.classList.add("visible"), 2000);
-setTimeout(() => disintegrateWrapper.classList.add("visible"), 2000);
-
 
 </script>
 </body>
