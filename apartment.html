@@ -60,10 +60,7 @@ max-width: 140vh;}
 <p style = "margin-top: -160px">- Darsh R<br><br></p>
 <h1> Updog </h1>
 
-<p>
-
-
-<!--Watch sends the packet to the main and that can run dcursor to check for what the most recent change is and commits exactly that to site. THIS website and the css one updates each time it loads and loads only the most recent packet like indexed backwards or smth. Also make note that the white text does not do ya any good like the background doesn't really--></p>
+<p id="updogtext" style = "white-space: pre-line;">If you're reading this, you're a doodoohead.</p>
 
 
 <h1> About</h1>
@@ -126,6 +123,26 @@ updateMaxShift();
 scheduleScrollUpdate();
 });
 </script>
+<script>
+const updogurl = "https://raw.githubusercontent.com/PIXIEMAX001/DIYPrivacyConcern/ca1a970171adbaf8cd5f295273aed1762c065afb/data/DailyFromPipLog.json";
+const updogel = document.getElementById("updogtext");
+
+function getvals(val) {
+if (Array.isArray(val)) return val.flatMap(getvals);
+if (val && typeof val === "object") return Object.values(val).flatMap(getvals);
+return [val];
+}
+
+fetch(updogurl)
+.then(r => r.json())
+.then(d => {
+updogel.textContent = getvals(d).join(" \n ");
+})
+.catch(() => {
+updogel.textContent = "Cloudflare or github farted so this info is missing.";
+});
+</script>
+
 
 </body>
 </html>
